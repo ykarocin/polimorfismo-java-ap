@@ -8,7 +8,8 @@ public class NotificacaoSMS implements Notificacao {
     }
 
     @Override
-    public void enviar(String mensagem) {
-        System.out.println("[SMS]   Para: " + numero + " | Mensagem: " + mensagem);
+    public void enviar(String mensagem, boolean urgente) {
+        String prefixo = urgente ? "URGENTE: " : "";
+        System.out.println("[SMS]   Para: " + numero + " | Mensagem: " + prefixo + mensagem);
     }
 }
