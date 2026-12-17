@@ -5,11 +5,12 @@ import java.util.List;
 
 public class GerenciadorNotificacoes {
 
-    public void enviarParaTodos(List<Notificacao> notificacoes, String mensagem) {
+    public int enviarParaTodos(List<Notificacao> notificacoes, String mensagem, boolean urgente) {
         System.out.println("\n--- Disparando notificações: '" + mensagem + "' ---");
         for (Notificacao notificacao : notificacoes) {
-            notificacao.enviar(mensagem);
+            notificacao.enviar(mensagem, urgente);
         }
         System.out.println("--- Envio concluído ---\n");
+        return notificacoes.size();
     }
 }

@@ -8,7 +8,8 @@ public class NotificacaoEmail implements Notificacao {
     }
 
     @Override
-    public void enviar(String mensagem) {
-        System.out.println("[EMAIL] Para: " + destinatario + " | Mensagem: " + mensagem);
+    public void enviar(String mensagem, boolean urgente) {
+        String prefixo = urgente ? "[URGENTE] " : "";
+        System.out.println("[EMAIL] Para: " + destinatario + " | Mensagem: " + prefixo + mensagem);
     }
 }

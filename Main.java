@@ -1,6 +1,7 @@
 import models.Notificacao;
 import services.FabricaNotificacoes;
 import services.GerenciadorNotificacoes;
+import services.HistoricoEnvios;
 
 import java.util.List;
 
@@ -9,6 +10,10 @@ public class Main {
         List<Notificacao> notificacoes = FabricaNotificacoes.criar();
 
         GerenciadorNotificacoes gerenciador = new GerenciadorNotificacoes();
-        gerenciador.enviarParaTodos(notificacoes, "Sua aula começa em 10 minutos!");
+        String mensagem = "Sua aula começa em 10 minutos!";
+        int enviadas = gerenciador.enviarParaTodos(notificacoes, mensagem, true);
+
+        HistoricoEnvios historico = new HistoricoEnvios();
+        historico.registrar(mensagem, enviadas);
     }
 }
